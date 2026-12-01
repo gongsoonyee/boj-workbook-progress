@@ -1,0 +1,29 @@
+/* 진행도 바는 백준 원본 Bootstrap 스타일(.progress, .progress-bar)을 그대로 사용 */
+
+/* 진행도가 낮아도 "7 / 45" 텍스트가 잘리지 않도록 최소 너비 확보 */
+.progress-bar.bwp-labeled {
+  min-width: fit-content;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* 갱신 중인 줄: 바가 비어 있어도 보이도록 트랙에도 움직이는 줄무늬 */
+.progress.bwp-updating {
+  background-image: linear-gradient(45deg, rgba(0, 0, 0, .05) 25%, transparent 25%, transparent 50%, rgba(0, 0, 0, .05) 50%, rgba(0, 0, 0, .05) 75%, transparent 75%, transparent);
+  background-size: 40px 40px;
+  animation: progress-bar-stripes 2s linear infinite;
+}
+
+.bwp-bulk {
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #337ab7;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bwp-bulk:hover { background: #f0f6fc; }
+.bwp-bulk:disabled { color: #999; cursor: progress; }

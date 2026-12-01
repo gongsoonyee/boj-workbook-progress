@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "BOJ Workbook Progress",
+  "version": "1.0.0",
+  "description": "백준 문제집 목록에서 사라진 진행도 바를 되살립니다. 문제집을 열거나 '전체 불러오기'를 누르면 푼 문제 수를 계산해 저장하고 목록에 표시합니다.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "BOJ 문제집 진행도",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.acmicpc.net/workbook/*",
+        "https://acmicpc.net/workbook/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
