@@ -6,6 +6,8 @@ A Chrome extension that brings back the **progress bars** on Baekjoon Online Jud
 
 The "진행도" (Progress) column on BOJ workbook lists now shows only an empty gray bar. This extension works out how many problems you have solved in each workbook and saves it in your browser. Workbook list pages then show bars like `6 / 25`, the way they used to look.
 
+![Workbook list with progress bars](screenshots/list.png)
+
 ## Features
 
 - **Progress bars on list pages**: Bars are drawn in the progress column from saved results, using BOJ's original Bootstrap 3 styling.
@@ -19,6 +21,8 @@ The "진행도" (Progress) column on BOJ workbook lists now shows only an empty 
   - Bar stripes stay still, and animate only on the row being loaded.
   - Each workbook is saved as soon as it finishes, so leaving the page partway through keeps everything loaded so far.
   - If a request fails, loading stops and the button shows `중단 (n/m)` (stopped). Hover over the button to see why.
+
+  ![Load all in progress](screenshots/loading.png)
 - **Supported pages**: Any workbook list that has a progress column, such as My workbooks, Popular, code.plus, Series and Public.
 
 ## Installation
@@ -36,6 +40,8 @@ The "진행도" (Progress) column on BOJ workbook lists now shows only an empty 
 4. Go back to the list page to see the progress bars.
 
 The popup also sets the **캐시 유지 기간** (cache duration): 7 days by default, adjustable from 1 to 365. Progress older than that is deleted automatically. **캐시 삭제** (Clear cache) deletes all saved progress; your username and settings are kept.
+
+![Popup settings](screenshots/popup.png)
 
 ## How it works
 
@@ -59,3 +65,4 @@ The popup also sets the **캐시 유지 기간** (cache duration): 7 days by def
 | `styles.css` | Load all button, stripes while updating, minimum bar width |
 | `popup.html`, `popup.js` | Username and cache duration settings, cache clearing |
 | `icons/` | Extension icons (16, 32, 48, 128px) |
+| `screenshots/` | Screenshots for the README (not needed to run the extension) |
