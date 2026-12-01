@@ -26,10 +26,36 @@
 
 ## 설치
 
-1. 이 폴더(`boj-workbook-progress`)를 내려받습니다.
-2. 크롬에서 `chrome://extensions`를 엽니다.
+Chrome, 네이버 웨일, Firefox를 지원합니다.
+
+**Chrome**
+1. 이 저장소를 내려받습니다.
+2. `chrome://extensions`를 엽니다.
 3. 오른쪽 위 **개발자 모드**를 켭니다.
-4. **압축해제된 확장 프로그램 로드**를 누르고 이 폴더를 선택합니다.
+4. **압축해제된 확장 프로그램 로드**를 누르고 저장소 폴더를 선택합니다.
+
+**네이버 웨일**
+1. `whale://extensions`를 엽니다.
+2. **개발자 모드**를 켭니다.
+3. **압축 해제된 확장 앱을 로드합니다**를 누르고 저장소 폴더를 선택합니다.
+
+**Firefox** (140 이상)
+1. `scripts/build.sh`를 실행해 `dist/boj-workbook-progress-firefox-v*.zip`을 만듭니다.
+2. `about:debugging#/runtime/this-firefox`를 엽니다.
+3. **임시 부가 기능 로드**를 누르고 만든 zip 파일을 선택합니다. 임시 부가 기능은 Firefox를 다시 시작하면 사라집니다.
+
+## 빌드
+
+```sh
+scripts/build.sh
+```
+
+`dist/`에 브라우저별 배포용 zip이 만들어집니다.
+
+| 파일 | 용도 |
+|---|---|
+| `boj-workbook-progress-chromium-v*.zip` | Chrome 웹 스토어, 웨일 스토어 |
+| `boj-workbook-progress-firefox-v*.zip` | Firefox Add-ons (AMO). Firefox 전용 설정(`browser_specific_settings`)이 추가된 manifest가 들어갑니다. |
 
 ## 사용법
 
@@ -62,4 +88,5 @@
 | `styles.css` | 전체 불러오기 버튼, 갱신 중 줄무늬, 바 최소 너비 |
 | `popup.html`, `popup.js` | 아이디, 캐시 유지 기간 설정, 캐시 삭제 |
 | `icons/` | 확장 아이콘 (16, 32, 48, 128px) |
+| `scripts/build.sh` | 브라우저별 배포용 zip 생성 |
 | `screenshots/` | README용 스크린샷 (확장 실행에는 필요 없음) |

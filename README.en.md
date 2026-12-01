@@ -24,10 +24,36 @@ The "진행도" (Progress) column on BOJ workbook lists now shows only an empty 
 
 ## Installation
 
-1. Download this folder (`boj-workbook-progress`).
-2. Open `chrome://extensions` in Chrome.
+Supports Chrome, Naver Whale and Firefox.
+
+**Chrome**
+1. Download this repository.
+2. Open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select this folder.
+4. Click **Load unpacked** and select the repository folder.
+
+**Naver Whale**
+1. Open `whale://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked extension** and select the repository folder.
+
+**Firefox** (140 or later)
+1. Run `scripts/build.sh` to create `dist/boj-workbook-progress-firefox-v*.zip`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and select the zip. Temporary add-ons are removed when Firefox restarts.
+
+## Build
+
+```sh
+scripts/build.sh
+```
+
+Creates one release zip per browser in `dist/`.
+
+| File | For |
+|---|---|
+| `boj-workbook-progress-chromium-v*.zip` | Chrome Web Store, Whale Store |
+| `boj-workbook-progress-firefox-v*.zip` | Firefox Add-ons (AMO). Its manifest adds Firefox-specific settings (`browser_specific_settings`). |
 
 ## Usage
 
@@ -59,4 +85,5 @@ The popup also sets the **캐시 유지 기간** (cache duration): 7 days by def
 | `styles.css` | Load all button, stripes while updating, minimum bar width |
 | `popup.html`, `popup.js` | Username and cache duration settings, cache clearing |
 | `icons/` | Extension icons (16, 32, 48, 128px) |
+| `scripts/build.sh` | Builds release zips per browser |
 | `screenshots/` | Screenshots for the README (not needed to run the extension) |

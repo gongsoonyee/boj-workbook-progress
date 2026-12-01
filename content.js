@@ -19,6 +19,15 @@
     new Promise((res) => chrome.storage.local.set(obj, res));
   const cacheKey = (user, id) => `bwp:${user}:${id}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // 같은 출처 요청 (로그인 쿠키 포함).
+  // Firefox 콘텐츠 스크립트의 fetch는 확장 권한으로 나가므로, 페이지의 fetch(content.fetch)를 사용.
+  // Chrome/Whale은 콘텐츠 스크립트 fetch가 이미 페이지 출처로 나간다.
+  /* global content */
+  const pageFetch = (url) =>
+    typeof content !== 'undefined' && content && typeof content.fetch === 'function'
+      ? content.fetch(url)
+      : fetch(url);
   const isFresh = (entry) => !!entry && Date.now() - entry.updatedAt < cacheTtlMs;
 
   async function loadCacheTtl() {
@@ -130,9 +139,7 @@
       return new Set(cached.ids);
     }
 
-    const resp = await fetch(`/user/${encodeURIComponent(user)}`, {
-      credentials: 'include',
-    });
+    const resp = await pageFetch(`/user/${encodeURIComponent(user)}`);
     if (!resp.ok) throw new Error(`user page HTTP ${resp.status}`);
     const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
 
@@ -280,7 +287,7 @@
         const cells = byId.get(id);
         cells.forEach((c) => setUpdating(c, true));
         try {
-          const resp = await fetch(`/workbook/view/${id}`, { credentials: 'include' });
+          const resp = await pageFetch(`/workbook/view/${id}`);
           if (!resp.ok) throw new Error(`문제집 ${id}: HTTP ${resp.status}`);
           const doc = new DOMParser().parseFromString(await resp.text(), 'text/html');
           const result = await computeAndStore(user, id, doc, solvedSet);
