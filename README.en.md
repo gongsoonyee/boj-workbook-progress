@@ -26,6 +26,8 @@ The "진행도" (Progress) column on BOJ workbook lists now shows only an empty 
 
 Supports Chrome, Naver Whale and Firefox.
 
+**Chrome Web Store**: [Install BOJ Workbook Progress](https://chromewebstore.google.com/detail/boj-workbook-progress/aoeinkfkpipanakgfaklcodcnnagnkol)
+
 **Chrome**
 1. Download this repository.
 2. Open `chrome://extensions`.

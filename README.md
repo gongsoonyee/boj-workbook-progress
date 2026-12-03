@@ -28,6 +28,8 @@
 
 Chrome, 네이버 웨일, Firefox를 지원합니다.
 
+**Chrome 웹 스토어**: [BOJ Workbook Progress 설치 페이지](https://chromewebstore.google.com/detail/boj-workbook-progress/aoeinkfkpipanakgfaklcodcnnagnkol)
+
 **Chrome**
 1. 이 저장소를 내려받습니다.
 2. `chrome://extensions`를 엽니다.
